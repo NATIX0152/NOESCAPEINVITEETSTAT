@@ -1,0 +1,17 @@
+{
+  "name": "noescape-invite-et-stat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot Discord : statistiques du serveur, liste des rôles et compteur d'invitations",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "discord.js": "^14.29.0"
+  }
+}
