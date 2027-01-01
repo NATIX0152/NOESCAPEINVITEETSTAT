@@ -3,6 +3,7 @@ const path = require('node:path');
 const { Client, Events, GatewayIntentBits } = require('discord.js');
 const { commands } = require('./commands');
 const { InviteTracker } = require('./invites');
+const { startWeb } = require('./web');
 
 const root = path.join(__dirname, '..');
 const envFile = path.join(root, '.env');
@@ -59,6 +60,7 @@ client.on(Events.MessageCreate, async (message) => {
 });
 
 client.on(Events.Error, (error) => console.error('Erreur Discord :', error));
+startWeb();
 client.login(token).catch((error) => {
   console.error(`Connexion impossible : ${error.message}`);
   process.exit(1);

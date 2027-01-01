@@ -22,6 +22,17 @@ cp .env.example .env   # puis colle le token dans .env
 npm start
 ```
 
+## Hébergement sur Render
+
+**New > Web Service**, choisis ce dépôt, puis :
+
+- **Build Command** : `npm install`
+- **Start Command** : `npm start`
+- **Instance Type** : Free
+- **Environment Variables** : `DISCORD_TOKEN` = le token du bot
+
+Le disque gratuit est effacé à chaque redémarrage ou déploiement : `data/invites.json` repart alors de zéro et seules les invitations encore actives sont comptées.
+
 ## À savoir sur `-invite`
 
 - Le bot compte les personnes arrivées via les liens de l'utilisateur. Quelqu'un qui part, ou revient, n'est pas déduit.

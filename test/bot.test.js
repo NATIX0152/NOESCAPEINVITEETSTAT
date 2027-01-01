@@ -105,3 +105,16 @@ test('une arrivée expliquée par une autre invitation ne compte pas pour la lim
   assert.equal(tracker.count('1', USER), 0);
   assert.equal(tracker.count('1', '999'), 1);
 });
+
+test('le serveur web répond quand PORT est défini', async () => {
+  const { startWeb } = require('../src/web');
+  assert.equal(startWeb({}), null);
+  const server = startWeb({ PORT: '38471' });
+  try {
+    const response = await fetch('http://127.0.0.1:38471');
+    assert.equal(await response.text(), 'Bot en ligne');
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
